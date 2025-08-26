@@ -1,0 +1,7 @@
+<label for="ref_value">Valor da referência</label>
+<select id="ref_value" name="ref_value"
+        onchange="document.getElementById('hidden_ref_value').value=this.value">
+  {% for v in values %}
+    <option value="{{ v }}">{{ v }}</option>
+  {% endfor %}
+</select>

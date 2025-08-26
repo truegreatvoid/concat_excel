@@ -1,0 +1,12 @@
+{% if table_a_html or table_b_html %}
+  <div class="grid-2">
+    {% if table_a_html %}
+      {{ table_a_html | safe }}
+    {% endif %}
+    {% if table_b_html %}
+      {{ table_b_html | safe }}
+    {% endif %}
+  </div>
+{% else %}
+  <div class="notice">Nenhum arquivo enviado ainda.</div>
+{% endif %}

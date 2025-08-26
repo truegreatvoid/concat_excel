@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="title">Configurar geração por chave</h2>
+<div class="card form-card">
+  <form id="cfg-form" class="stack" method="post" action="/generate" target="_blank">
+    <input type="hidden" name="session_id" id="session_id" value="{{ session_id }}"/>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="ref_col">Coluna de referência (ex.: Atividade)</label>
+        <select id="ref_col" name="ref_col"
+                hx-post="/ref-values"
+                hx-target="#ref-values-box"
+                hx-swap="innerHTML"
+                hx-include="#session_id">
+          <option value="" selected disabled>Selecione…</option>
+          {% for c in columns %}
+            <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div id="ref-values-box" class="form-group">
+        <label>Valor da referência</label>
+        <div class="notice">Escolha a coluna de referência para carregar os valores.</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Colunas para chave (pode selecionar mais de uma)</label>
+        <div class="checkbox-grid">
+          {% for c in columns %}
+            <label class="chk">
+              <input type="checkbox" name="key_cols" value="{{ c }}"/>
+              <span>{{ c }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        <small class="muted">Ex.: Departamento + Funcionário → "Departamento - Funcionário"</small>
+      </div>
+      <div class="form-group">
+        <label for="sep">Separador da chave</label>
+        <input id="sep" name="sep" type="text" value=" - " />
+      </div>
+    </div>
+
+    <div class="notice">
+      {% if base_loaded %}
+        Arquivo base (B) foi carregado. Será gerado um arquivo base (B) com todas as linhas da planilha A que contém o valor selecionado na coluna de referência.
+      {% else %}
+        Sem arquivo base (B). Será gerado um arquivo base (B) com todas as linhas da planilha A.
+      {% endif %}
+    </div>
+
+    <button class="btn">Gerar XLSX</button>
+  </form>
+</div>
+{% endblock %}
