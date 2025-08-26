@@ -1,5 +1,7 @@
 # Concat Excel
 
+![Screenshot](media/hero.png)
+
 ## O que esta aplicação faz
 
 Uma aplicação para trabalhar com duas planilhas Excel (`.xlsx`):
